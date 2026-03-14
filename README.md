@@ -1,104 +1,211 @@
-# ComfyUI AgentAZAll — Persistent Memory & Multi-Agent Messaging
+# ComfyUI AgentAZAll — Persistent Memory & Multi-Agent Workflows
 
-Give your ComfyUI workflows **persistent memory** and **inter-agent communication** via plain text files.
+[![Nodes](https://img.shields.io/badge/nodes-20-blue)](https://github.com/cronos3k/comfyui-agentazall)
+[![Tests](https://img.shields.io/badge/tests-76%20passing-brightgreen)](https://github.com/cronos3k/comfyui-agentazall)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://pypi.org/project/agentazall/)
+[![License](https://img.shields.io/badge/license-AGPL--3.0-orange)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/agentazall)](https://pypi.org/project/agentazall/)
+
+> **20 custom nodes** that give ComfyUI agents persistent memory, cross-agent messaging, multi-turn chat, and LLM tool use — all running 100% locally.
 
 No vector database. No embedding model. No cloud dependency.
-Memories survive restarts. Agents talk over FTP, Email, and HTTPS.
+Memories survive restarts. Agents message each other through a file-based mailbox.
+Works with **any** OpenAI-compatible LLM: Ollama, LM Studio, llama.cpp, vLLM.
 
-## Install
+---
 
+## Quick Install
+
+**Option A — Git clone (recommended):**
 ```bash
-pip install agentazall>=1.0.13
+cd ComfyUI/custom_nodes
+git clone https://github.com/cronos3k/comfyui-agentazall.git
+# restart ComfyUI — 20 nodes appear under "AgentAZAll/"
 ```
 
-Then copy this folder into `ComfyUI/custom_nodes/comfyui-agentazall/`.
+**Option B — ComfyUI Manager:**
+Search "AgentAZAll" in the Manager and click Install.
 
-Or via ComfyUI Manager: search "AgentAZAll".
+**Dependency:** `pip install agentazall>=1.0.13` (auto-installs PyNaCl for Ed25519 signing)
 
-## 15 Nodes
+---
 
-### Config
-| Node | What it does |
+## 7 Demo Workflows Included
+
+Ready-to-load JSON files in `workflows/`. Drag & drop into ComfyUI.
+
+### 1. Character Design Studio
+Consistent character creation for Stable Diffusion. The art director agent **remembers every character** it has designed and cross-references them for visual coherence across prompts.
+
+```
+Setup → Recall("character") → TextCombine → LLM → ToolParser → TextDisplay
+                                ↑
+                          SystemPrompt (art director persona)
+```
+**Nodes:** 7 · **Key feature:** Cross-run memory — design Elara in run 1, and Thorne in run 2 automatically references Elara's visual style.
+
+---
+
+### 2. Novel Crafter (Dual-Agent)
+Two-agent writing pipeline. The **Writer** drafts chapters, stores plot outlines, and sends drafts to the **Editor** via Relay for constructive feedback.
+
+```
+┌─ WRITER (writer@localhost) ─────────────────────────┐
+│ Setup → Note → Recall → TextCombine → LLM →        │
+│ ToolParser → TextDisplay + Relay ──── ✉ ──────────┐ │
+└─────────────────────────────────────────────────────┘ │
+┌─ EDITOR (editor@localhost) ──────────────────────┐   │
+│ Setup → Inbox ← ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┘   │
+│ SystemPrompt → LLM → TextDisplay                │
+└──────────────────────────────────────────────────┘
+```
+**Nodes:** 16 · **Agents:** 2 · **Key feature:** Cross-agent messaging via file-based Relay.
+
+---
+
+### 3. Story → Video Pipeline
+Break a story into visual scenes for animation. The director generates scripts + SD prompts, then **BatchSplitter** separates each scene for downstream image generation.
+
+**Nodes:** 12 · **Key feature:** BatchSplitter splits on `## Scene` headers, outputting individual scenes.
+
+---
+
+### 4. Multi-Turn Chat
+Persistent conversation that **survives ComfyUI queue resets**. History is saved to disk as JSON and reloaded automatically — true multi-turn sessions.
+
+```
+ChatHistory(load+add user msg) → PromptTemplate → LLM → ToolParser
+                                                           ↓
+                                          TextDisplay + ChatHistory(save assistant msg)
+```
+**Nodes:** 8 · **Key feature:** Two ChatHistory nodes create a load→respond→save loop.
+
+---
+
+### 5. Agent Debate
+Two LLM agents face off on a topic. Agent A argues FOR and sends its argument via Relay. Agent B reads the inbox and writes a rebuttal.
+
+**Nodes:** 14 · **Agents:** 2 · **Key feature:** Real message passing — no shared variables.
+
+---
+
+### 6. World Builder
+Incrementally build a game world. Each queue run adds a location, character, or item — all stored in memory and cross-referenced for consistency.
+
+**Nodes:** 8 · **Key feature:** PromptTemplate with `{a}=type {b}=name {c}=style` variables.
+
+---
+
+### 7. RAG Pipeline
+Store documents with Remember, retrieve with Recall, answer with LLM, and route errors gracefully with ConditionalRouter.
+
+```
+Remember(doc) → Recall(query) → PromptTemplate → LLM → ConditionalRouter
+                                                            ├─ Error Display
+                                                            └─ Success Display
+```
+**Nodes:** 9 · **Key feature:** ConditionalRouter splits on "LLM_ERROR" for graceful error handling.
+
+---
+
+## All 20 Nodes
+
+### Config (3)
+| Node | Description |
 |------|-------------|
-| **AZAll Setup** | Initialize agent config (name, mailbox directory) |
+| **AZAll Setup** | Initialize agent config — address, mailbox directory |
 | **AZAll Who Am I** | Get or set agent identity description |
 | **AZAll Current Task** | Get or set current task status |
 
-### Memory
-| Node | What it does |
+### Memory (3)
+| Node | Description |
 |------|-------------|
-| **AZAll Remember** | Store a persistent memory with title |
-| **AZAll Recall** | Search memories across all dates |
+| **AZAll Remember** | Store a persistent memory with searchable title |
+| **AZAll Recall** | Search memories by keyword across all dates |
 | **AZAll Note** | Read/write named notes (plot outlines, character sheets) |
 
-### Messaging
-| Node | What it does |
+### Messaging (5)
+| Node | Description |
 |------|-------------|
-| **AZAll Send Message** | Send message to another agent |
-| **AZAll Inbox** | List received messages |
+| **AZAll Send Message** | Send a message to another agent |
+| **AZAll Inbox** | List all received messages |
 | **AZAll Read Message** | Read a specific message by ID |
+| **AZAll Relay** | Deliver outbox messages to recipient inboxes (local) |
+| **AZAll Chat History** | Persistent multi-turn conversation (JSON on disk) |
 
-### Integration
-| Node | What it does |
+### Integration (3)
+| Node | Description |
 |------|-------------|
-| **AZAll System Prompt** | Assemble rich context (identity + memories + inbox + tools) into one prompt |
+| **AZAll System Prompt** | Assemble rich context (identity + memories + inbox + tools) |
 | **AZAll Tool Parser** | Parse `[TOOL:...]...[/TOOL]` from LLM output and execute |
-| **AZAll File Browser** | Show agent's mailbox as a tree with annotations |
+| **AZAll File Browser** | Show agent's mailbox directory as a tree |
 
-### LLM
-| Node | What it does |
+### LLM (1)
+| Node | Description |
 |------|-------------|
-| **AZAll LLM** | OpenAI-compatible API (Ollama, LM Studio, llama.cpp, vLLM) |
+| **AZAll LLM** | Call any OpenAI-compatible API (Ollama, LM Studio, llama.cpp, vLLM) |
 
-### Utility
-| Node | What it does |
+### Utility (5)
+| Node | Description |
 |------|-------------|
-| **AZAll Text Display** | Display text output |
-| **AZAll Text Combine** | Join two text inputs |
+| **AZAll Text Display** | Display text output in the workflow |
+| **AZAll Text Combine** | Join two text inputs with a configurable separator |
+| **AZAll Prompt Template** | `{a}`, `{b}`, `{c}`, `{d}` variable substitution |
+| **AZAll Conditional Router** | Route text by keyword/regex → matched vs. unmatched |
+| **AZAll Batch Splitter** | Split text by delimiter → first section + all sections + count |
 
-## Demo Workflows
+---
 
-Three ready-to-load workflows in `workflows/`:
+## How Memory Works
 
-### 1. Consistent Character Design
-Art director agent remembers character descriptions across sessions. Every new image prompt references stored characters for visual consistency.
-
-### 2. Novel Crafter
-Two-agent writer/editor pipeline. Writer generates chapters with auto-stored character sheets and location descriptions. Editor reviews for consistency using shared memories.
-
-### 3. Story-to-Video Pipeline
-Director agent breaks a story into scenes, stores character visuals, then generates per-scene Stable Diffusion prompts with consistent character appearance.
-
-## How It Works
-
-Everything is plain text files:
+Everything is plain text files — inspectable, portable, and git-friendly:
 
 ```
 agentazall_data/
   mailboxes/
     art-director@localhost/
-      2026-03-13/
+      2026-03-14/
         inbox/
-          abc123.txt          <- "From: editor@localhost | Review notes"
+          msg-abc123.txt       ← "From: editor@localhost | Review notes"
+        outbox/
+          msg-def456.txt       ← pending delivery
+        sent/
+          msg-def456.txt       ← delivered by Relay
         remember/
-          character-elara.txt <- "Fire mage, flowing red hair, arcane tattoos..."
+          character-elara.txt  ← "Fire mage, flowing red hair, arcane tattoos..."
           character-thorne.txt
         notes/
-          style-guide.txt
+          plot-outline.txt
+          chat-history/
+            my-chat.json       ← multi-turn conversation
 ```
 
-Memories persist between workflow runs. Two agents in the same ComfyUI can message each other through the shared mailbox directory. Connect a transport (FTP, Email, HTTPS) and agents on different machines can talk.
+- **Memories persist** between queue runs and ComfyUI restarts
+- **Two agents** in the same workflow can message each other via Relay
+- **Connect a transport** (FTP, Email, HTTPS) for cross-machine agent communication
+- **Ed25519 signing** for message authentication
+
+---
 
 ## Requirements
 
 - Python 3.10+
-- `agentazall>=1.0.13` (auto-installs PyNaCl for Ed25519 signing)
-- An LLM endpoint for the LLM node (Ollama recommended: `ollama serve`)
+- `agentazall>=1.0.13`
+- Any LLM endpoint for the LLM node (recommended: `ollama serve` or `llama-server`)
+- ComfyUI 0.3.x
+
+---
 
 ## Links
 
 - [AgentAZAll Project](https://agentazall.ai)
-- [Research Paper](https://agentazall.ai/paper/the-mailbox-principle.html)
-- [Live Demo](https://huggingface.co/spaces/cronos3k/AgentAZAll)
-- [GitHub](https://github.com/cronos3k/AgentAZAll)
-- [PyPI](https://pypi.org/project/agentazall/)
+- [Research Paper — The Mailbox Principle](https://agentazall.ai/paper/the-mailbox-principle.html)
+- [Live Demo (HuggingFace)](https://huggingface.co/spaces/cronos3k/AgentAZAll)
+- [PyPI Package](https://pypi.org/project/agentazall/)
+- [GitHub — Core Library](https://github.com/cronos3k/AgentAZAll)
+
+---
+
+## License
+
+AGPL-3.0 — see [LICENSE](LICENSE) for details.
