@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Story &rarr; Video Pipeline &mdash; AgentAZAll ComfyUI Nodes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand"><span class="logo">A</span> AgentAZAll for ComfyUI</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Workflows</a></li>
+      <li><a href="character-design.html">Character</a></li>
+      <li><a href="novel-crafter.html">Novel</a></li>
+      <li><a href="story-to-video.html" class="active">Story&rarr;Video</a></li>
+      <li><a href="multi-turn-chat.html">Chat</a></li>
+      <li><a href="agent-debate.html">Debate</a></li>
+      <li><a href="world-builder.html">World</a></li>
+      <li><a href="rag-pipeline.html">RAG</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="detail-hero">
+  <div class="detail-hero-inner">
+    <div class="detail-hero-text">
+      <a href="index.html" class="back-link">&larr; All Workflows</a>
+      <h1>&#127916; Story &rarr; Video Pipeline</h1>
+      <p class="desc">
+        A film director agent breaks a story into visual scenes. Each scene gets a script excerpt
+        and a Stable Diffusion prompt. BatchSplitter separates the scenes for downstream image generation.
+      </p>
+      <div class="detail-meta">
+        <div class="detail-meta-item">
+          <span class="label">Nodes</span>
+          <span class="value">12</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Agents</span>
+          <span class="value">1</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Agent ID</span>
+          <span class="value" style="color:var(--node-setup)">director@localhost</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Key Feature</span>
+          <span class="value" style="color:var(--accent-orange)">BatchSplitter</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag green">Recall &times; 2</span>
+        <span class="tag purple">LLM</span>
+        <span class="tag orange">BatchSplitter</span>
+        <span class="tag">ToolParser</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Pipeline Flow</h2>
+  <p class="section-sub">Story concept &rarr; LLM writes scenes &rarr; ToolParser saves characters &rarr; BatchSplitter outputs individual scenes.</p>
+
+  <div class="flow-container">
+    <div class="flow-diagram">
+      <div class="flow-col">
+        <div class="flow-node setup">
+          <div class="node-type">Identity</div>
+          <div class="node-name">Setup</div>
+          <div class="node-detail">director@localhost</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node memory">
+          <div class="node-type">Context</div>
+          <div class="node-name">Recall</div>
+          <div class="node-detail">query: "character"</div>
+        </div>
+        <div class="flow-arrow-down">&darr;</div>
+        <div class="flow-node setup">
+          <div class="node-type">Prompt</div>
+          <div class="node-name">SystemPrompt</div>
+          <div class="node-detail">film director</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node util">
+          <div class="node-type">Merge</div>
+          <div class="node-name">TextCombine</div>
+          <div class="node-detail">story + characters</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node llm">
+          <div class="node-type">Generate</div>
+          <div class="node-name">LLM</div>
+          <div class="node-detail">4096 tokens</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node output">
+          <div class="node-type">Parse</div>
+          <div class="node-name">ToolParser</div>
+          <div class="node-detail">save characters</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node util" style="border-color:var(--accent-orange)">
+          <div class="node-type" style="color:var(--accent-orange)">Split</div>
+          <div class="node-name">BatchSplitter</div>
+          <div class="node-detail">split on "## Scene"</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node output">
+          <div class="node-type">Output</div>
+          <div class="node-name">Scene 1</div>
+          <div class="node-detail">first_section</div>
+        </div>
+        <div class="flow-arrow-down">&darr;</div>
+        <div class="flow-node output">
+          <div class="node-type">Output</div>
+          <div class="node-name">All Scenes</div>
+          <div class="node-detail">all_sections</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-groups">
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-green)"></span> Story Input &amp; Context</span>
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-purple)"></span> Scene Generation</span>
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-orange)"></span> Scene Breakdown &amp; Memory</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 class="section-title">Key Features</h2>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-orange)">&#9986;</div>
+      <h4>BatchSplitter</h4>
+      <p>Splits the LLM output on <code>## Scene</code> headers. Returns the first scene individually plus a JSON array of all scenes &mdash; perfect for feeding into image generation loops.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-green)">&#127912;</div>
+      <h4>Visual Bible</h4>
+      <p>The director stores character descriptions and scene scripts in memory. Next time you run the workflow, new scenes reference existing character designs for visual consistency.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-purple)">&#127916;</div>
+      <h4>SD-Ready Prompts</h4>
+      <p>Each scene comes with a script excerpt AND a Stable Diffusion prompt. Wire the scene outputs directly into your image generation pipeline.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p><a href="index.html">&larr; Back to all workflows</a> &middot; AgentAZAll ComfyUI Nodes</p>
+</footer>
+
+</body>
+</html>

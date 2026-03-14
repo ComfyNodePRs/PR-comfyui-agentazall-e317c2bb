@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Debate &mdash; AgentAZAll ComfyUI Nodes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand"><span class="logo">A</span> AgentAZAll for ComfyUI</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Workflows</a></li>
+      <li><a href="character-design.html">Character</a></li>
+      <li><a href="novel-crafter.html">Novel</a></li>
+      <li><a href="story-to-video.html">Story&rarr;Video</a></li>
+      <li><a href="multi-turn-chat.html">Chat</a></li>
+      <li><a href="agent-debate.html" class="active">Debate</a></li>
+      <li><a href="world-builder.html">World</a></li>
+      <li><a href="rag-pipeline.html">RAG</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="detail-hero">
+  <div class="detail-hero-inner">
+    <div class="detail-hero-text">
+      <a href="index.html" class="back-link">&larr; All Workflows</a>
+      <h1>&#9878; Agent Debate</h1>
+      <p class="desc">
+        Two LLM agents face off on a topic. <strong>Debater A</strong> argues FOR, sends its opening
+        statement via Relay, and <strong>Debater B</strong> reads the inbox and writes a rebuttal.
+      </p>
+      <div class="detail-meta">
+        <div class="detail-meta-item">
+          <span class="label">Nodes</span>
+          <span class="value">14</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Agents</span>
+          <span class="value">2</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Debater A</span>
+          <span class="value" style="color:var(--accent-blue)">debater-a@localhost</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Debater B</span>
+          <span class="value" style="color:var(--accent-orange)">debater-b@localhost</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag orange">Relay</span>
+        <span class="tag">Inbox</span>
+        <span class="tag purple">LLM &times; 2</span>
+        <span class="tag green">Send (via tool)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Dual-Agent Pipeline</h2>
+  <p class="section-sub">Agent A presents its case &rarr; ToolParser + Relay delivers argument &rarr; Agent B reads inbox &rarr; writes rebuttal.</p>
+
+  <div class="flow-container">
+    <div class="flow-dual">
+      <!-- Debater A -->
+      <div class="flow-lane" style="border-color: rgba(63,120,158,0.4)">
+        <h4><span style="color:var(--accent-blue)">&#128483;</span> Debater A &mdash; argues FOR</h4>
+        <div class="lane-nodes">
+          <div class="lane-node setup"><span class="ln-num">1</span> <strong>Setup</strong> &mdash; debater-a@localhost</div>
+          <div class="lane-node setup"><span class="ln-num">2</span> <strong>SystemPrompt</strong> &mdash; argue FOR</div>
+          <div class="lane-node util"><span class="ln-num">3</span> <strong>TextCombine</strong> &mdash; topic prompt</div>
+          <div class="lane-node llm"><span class="ln-num">4</span> <strong>LLM</strong> &mdash; opening argument</div>
+          <div class="lane-node output"><span class="ln-num">5</span> <strong>ToolParser</strong> &mdash; extract send call</div>
+          <div class="lane-node output"><span class="ln-num">6</span> <strong>TextDisplay</strong> &mdash; show argument</div>
+          <div class="lane-node msg"><span class="ln-num">7</span> <strong>Relay</strong> &mdash; deliver to B</div>
+        </div>
+      </div>
+
+      <!-- Debater B -->
+      <div class="flow-lane" style="border-color: rgba(210,153,34,0.4)">
+        <h4><span style="color:var(--accent-orange)">&#128483;</span> Debater B &mdash; argues AGAINST</h4>
+        <div class="lane-nodes">
+          <div class="lane-node setup"><span class="ln-num">8</span> <strong>Setup</strong> &mdash; debater-b@localhost</div>
+          <div class="lane-node msg"><span class="ln-num">9</span> <strong>Inbox</strong> &mdash; read A's argument</div>
+          <div class="lane-node setup"><span class="ln-num">10</span> <strong>SystemPrompt</strong> &mdash; argue AGAINST</div>
+          <div class="lane-node llm"><span class="ln-num">11</span> <strong>LLM</strong> &mdash; write rebuttal</div>
+          <div class="lane-node output"><span class="ln-num">12</span> <strong>ToolParser</strong> &mdash; process</div>
+          <div class="lane-node output"><span class="ln-num">13</span> <strong>TextDisplay</strong> &mdash; show rebuttal</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-connector">
+      <div class="conn-line">
+        <span style="color:var(--accent-blue);font-weight:700">A (FOR)</span>
+        <span class="conn-dot"></span>
+        <span class="conn-dash"></span>
+        <span style="font-size:1.1rem">&#9878;</span>
+        <span class="conn-dash"></span>
+        <span class="conn-dot"></span>
+        <span style="color:var(--accent-orange);font-weight:700">B (AGAINST)</span>
+      </div>
+    </div>
+
+    <div class="flow-groups">
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-blue)"></span> Debater A (argues FOR)</span>
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-orange)"></span> Debater B (argues AGAINST, reads A's message)</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 class="section-title">Key Features</h2>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-orange)">&#9993;</div>
+      <h4>Real Message Passing</h4>
+      <p>Agent A's LLM uses <code>[TOOL:send to="debater-b@localhost"]</code> to physically write a message file. Relay copies it to B's inbox. No shared variables.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-blue)">&#9878;</div>
+      <h4>Structured Debate</h4>
+      <p>Each agent has its own SystemPrompt enforcing debate format, word limits, and evidence requirements. The debate topic is configurable in the TextCombine node.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-purple)">&#128260;</div>
+      <h4>Extensible to N Rounds</h4>
+      <p>Duplicate the lanes and add more Relay + Inbox pairs for multi-round debates. Each round reads the previous round's messages from the inbox.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p><a href="index.html">&larr; Back to all workflows</a> &middot; AgentAZAll ComfyUI Nodes</p>
+</footer>
+
+</body>
+</html>

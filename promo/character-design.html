@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Character Design Studio &mdash; AgentAZAll ComfyUI Nodes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand"><span class="logo">A</span> AgentAZAll for ComfyUI</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Workflows</a></li>
+      <li><a href="character-design.html" class="active">Character</a></li>
+      <li><a href="novel-crafter.html">Novel</a></li>
+      <li><a href="story-to-video.html">Story&rarr;Video</a></li>
+      <li><a href="multi-turn-chat.html">Chat</a></li>
+      <li><a href="agent-debate.html">Debate</a></li>
+      <li><a href="world-builder.html">World</a></li>
+      <li><a href="rag-pipeline.html">RAG</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="detail-hero">
+  <div class="detail-hero-inner">
+    <div class="detail-hero-text">
+      <a href="index.html" class="back-link">&larr; All Workflows</a>
+      <h1>&#127912; Character Design Studio</h1>
+      <p class="desc">
+        An art director agent that creates consistent characters for Stable Diffusion.
+        It remembers every character it has designed and cross-references them for visual coherence.
+      </p>
+      <div class="detail-meta">
+        <div class="detail-meta-item">
+          <span class="label">Nodes</span>
+          <span class="value">7</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Agents</span>
+          <span class="value">1</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Agent ID</span>
+          <span class="value" style="color:var(--node-setup)">art-director@localhost</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Key Feature</span>
+          <span class="value" style="color:var(--accent-green)">Cross-run Memory</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag green">Remember</span>
+        <span class="tag green">Recall</span>
+        <span class="tag purple">LLM</span>
+        <span class="tag orange">ToolParser</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Pipeline Flow</h2>
+  <p class="section-sub">Config flows from Setup through the entire graph. Memory is loaded, combined with the prompt, sent to the LLM, then parsed for tool calls.</p>
+
+  <div class="flow-container">
+    <div class="flow-diagram">
+      <div class="flow-col">
+        <div class="flow-node setup">
+          <div class="node-type">Identity</div>
+          <div class="node-name">Setup</div>
+          <div class="node-detail">art-director@localhost</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node memory">
+          <div class="node-type">Memory</div>
+          <div class="node-name">Recall</div>
+          <div class="node-detail">query: "character"</div>
+        </div>
+        <div class="flow-arrow-down">&darr;</div>
+        <div class="flow-node setup">
+          <div class="node-type">Prompt</div>
+          <div class="node-name">SystemPrompt</div>
+          <div class="node-detail">art director persona</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node util">
+          <div class="node-type">Utility</div>
+          <div class="node-name">TextCombine</div>
+          <div class="node-detail">prompt + memories</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node llm">
+          <div class="node-type">Inference</div>
+          <div class="node-name">LLM</div>
+          <div class="node-detail">system + user prompt</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node output">
+          <div class="node-type">Parse</div>
+          <div class="node-name">ToolParser</div>
+          <div class="node-detail">extract remember calls</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node output">
+          <div class="node-type">Display</div>
+          <div class="node-name">TextDisplay</div>
+          <div class="node-detail">final output</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-groups">
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--node-setup)"></span> Agent Setup</span>
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--node-memory)"></span> Context &amp; Input</span>
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--node-llm)"></span> LLM Generation</span>
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--node-output)"></span> Parse &amp; Display</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 class="section-title">How It Works</h2>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-green)">&#128218;</div>
+      <h4>Memory Recall</h4>
+      <p>Before generating, the agent searches its memory for previously designed characters. This ensures Elara always has red hair and arcane tattoos, no matter which session you run.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-purple)">&#129302;</div>
+      <h4>LLM + Tool Use</h4>
+      <p>The LLM responds with both the visual description AND an inline <code>[TOOL:remember]</code> call. ToolParser executes it, saving the character to disk automatically.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-blue)">&#128260;</div>
+      <h4>Cross-Run Consistency</h4>
+      <p>Queue the workflow again with a different character name. The agent loads all previous designs and contrasts them &mdash; proven in live testing with Elara + Thorne.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 class="section-title">Node Breakdown</h2>
+  <table class="node-table">
+    <thead><tr><th>Node</th><th>Type</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>Setup</td><td>AgentAZAll_Setup</td><td>Agent identity: art-director@localhost</td></tr>
+      <tr><td>Recall</td><td>AgentAZAll_Recall</td><td>Search memory for "character" entries</td></tr>
+      <tr><td>TextCombine</td><td>AgentAZAll_TextCombine</td><td>Merge user prompt with recalled memories</td></tr>
+      <tr><td>SystemPrompt</td><td>AgentAZAll_SystemPrompt</td><td>Art director persona + tool instructions</td></tr>
+      <tr><td>LLM</td><td>AgentAZAll_LLM</td><td>Generate character description + SD prompt</td></tr>
+      <tr><td>ToolParser</td><td>AgentAZAll_ToolParser</td><td>Execute remember tool calls, save to disk</td></tr>
+      <tr><td>TextDisplay</td><td>AgentAZAll_TextDisplay</td><td>Show clean output to user</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer class="footer">
+  <p><a href="index.html">&larr; Back to all workflows</a> &middot; AgentAZAll ComfyUI Nodes</p>
+</footer>
+
+</body>
+</html>

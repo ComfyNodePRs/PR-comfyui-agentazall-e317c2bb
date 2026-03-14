@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Builder &mdash; AgentAZAll ComfyUI Nodes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand"><span class="logo">A</span> AgentAZAll for ComfyUI</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Workflows</a></li>
+      <li><a href="character-design.html">Character</a></li>
+      <li><a href="novel-crafter.html">Novel</a></li>
+      <li><a href="story-to-video.html">Story&rarr;Video</a></li>
+      <li><a href="multi-turn-chat.html">Chat</a></li>
+      <li><a href="agent-debate.html">Debate</a></li>
+      <li><a href="world-builder.html" class="active">World</a></li>
+      <li><a href="rag-pipeline.html">RAG</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="detail-hero">
+  <div class="detail-hero-inner">
+    <div class="detail-hero-text">
+      <a href="index.html" class="back-link">&larr; All Workflows</a>
+      <h1>&#127758; World Builder</h1>
+      <p class="desc">
+        Incrementally build a game world. Each queue run adds a new location, character, or item &mdash;
+        all stored in memory and cross-referenced for consistency. The PromptTemplate makes it easy to
+        swap entity types with named variables.
+      </p>
+      <div class="detail-meta">
+        <div class="detail-meta-item">
+          <span class="label">Nodes</span>
+          <span class="value">8</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Agents</span>
+          <span class="value">1</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Agent ID</span>
+          <span class="value" style="color:var(--node-setup)">world-builder@localhost</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Key Feature</span>
+          <span class="value" style="color:var(--accent-cyan)">PromptTemplate</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag green">Recall</span>
+        <span class="tag">PromptTemplate</span>
+        <span class="tag purple">LLM</span>
+        <span class="tag orange">ToolParser</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Pipeline Flow</h2>
+  <p class="section-sub">Recall existing world &rarr; PromptTemplate fills in entity type &rarr; LLM generates &rarr; ToolParser saves to memory.</p>
+
+  <div class="flow-container">
+    <div class="flow-diagram">
+      <div class="flow-col">
+        <div class="flow-node setup">
+          <div class="node-type">Identity</div>
+          <div class="node-name">Setup</div>
+          <div class="node-detail">world-builder@localhost</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node memory">
+          <div class="node-type">Context</div>
+          <div class="node-name">Recall</div>
+          <div class="node-detail">all memories</div>
+        </div>
+        <div class="flow-arrow-down">&darr;</div>
+        <div class="flow-node setup">
+          <div class="node-type">Prompt</div>
+          <div class="node-name">SystemPrompt</div>
+          <div class="node-detail">world designer</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node util" style="border-color:var(--accent-cyan)">
+          <div class="node-type" style="color:var(--accent-cyan)">Template</div>
+          <div class="node-name">PromptTemplate</div>
+          <div class="node-detail">{a}=type {b}=name {c}=style</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node llm">
+          <div class="node-type">Generate</div>
+          <div class="node-name">LLM</div>
+          <div class="node-detail">create entity</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node output">
+          <div class="node-type">Parse</div>
+          <div class="node-name">ToolParser</div>
+          <div class="node-detail">save location/char/item</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node output">
+          <div class="node-type">Display</div>
+          <div class="node-name">TextDisplay</div>
+          <div class="node-detail">world entry</div>
+        </div>
+        <div class="flow-arrow-down">&darr;</div>
+        <div class="flow-node output">
+          <div class="node-type">Display</div>
+          <div class="node-name">Tool Results</div>
+          <div class="node-detail">stored items</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-groups">
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-green)"></span> World Context</span>
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-purple)"></span> Template + Generate</span>
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-orange)"></span> Parse + Display</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 class="section-title">Key Features</h2>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-cyan)">&#128295;</div>
+      <h4>PromptTemplate Variables</h4>
+      <p>Use <code>{a}</code>, <code>{b}</code>, <code>{c}</code>, <code>{d}</code> to parameterize the prompt. Swap "tavern location" for "ancient temple" or "magic sword" without rewiring the graph.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-green)">&#127758;</div>
+      <h4>Incremental Growth</h4>
+      <p>Each queue run adds one element. The agent reads ALL previous memories, so "The Ember Hearth" tavern knows about characters who live nearby and items stored inside.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-orange)">&#128279;</div>
+      <h4>Cross-References</h4>
+      <p>The system prompt instructs the LLM to link characters to locations, items to owners, and lore to places. Memory becomes a knowledge graph over time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 class="section-title">Example: Building "The Ember Hearth"</h2>
+  <div class="code-block">
+<strong>Run 1:</strong> Create a tavern location named "The Ember Hearth"<br>
+&rarr; Stored: location-the-ember-hearth (description, atmosphere, connections)<br><br>
+<strong>Run 2:</strong> Create a character named "Grimjaw" (change {a} to "blacksmith character")<br>
+&rarr; Stored: character-grimjaw (references The Ember Hearth as regular haunt)<br><br>
+<strong>Run 3:</strong> Create an item named "Sunforged Blade" (change {a} to "legendary weapon")<br>
+&rarr; Stored: item-sunforged-blade (created by Grimjaw, displayed at The Ember Hearth)
+  </div>
+</section>
+
+<footer class="footer">
+  <p><a href="index.html">&larr; Back to all workflows</a> &middot; AgentAZAll ComfyUI Nodes</p>
+</footer>
+
+</body>
+</html>

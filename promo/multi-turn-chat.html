@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Turn Chat &mdash; AgentAZAll ComfyUI Nodes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand"><span class="logo">A</span> AgentAZAll for ComfyUI</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Workflows</a></li>
+      <li><a href="character-design.html">Character</a></li>
+      <li><a href="novel-crafter.html">Novel</a></li>
+      <li><a href="story-to-video.html">Story&rarr;Video</a></li>
+      <li><a href="multi-turn-chat.html" class="active">Chat</a></li>
+      <li><a href="agent-debate.html">Debate</a></li>
+      <li><a href="world-builder.html">World</a></li>
+      <li><a href="rag-pipeline.html">RAG</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="detail-hero">
+  <div class="detail-hero-inner">
+    <div class="detail-hero-text">
+      <a href="index.html" class="back-link">&larr; All Workflows</a>
+      <h1>&#128172; Multi-Turn Chat</h1>
+      <p class="desc">
+        A persistent chatbot that remembers the entire conversation across ComfyUI queue runs.
+        History is saved to disk as JSON and reloaded automatically &mdash; true multi-turn sessions.
+      </p>
+      <div class="detail-meta">
+        <div class="detail-meta-item">
+          <span class="label">Nodes</span>
+          <span class="value">8</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Agents</span>
+          <span class="value">1</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Agent ID</span>
+          <span class="value" style="color:var(--node-setup)">chatbot@localhost</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Key Feature</span>
+          <span class="value" style="color:var(--accent-blue)">ChatHistory</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">ChatHistory &times; 2</span>
+        <span class="tag green">PromptTemplate</span>
+        <span class="tag purple">LLM</span>
+        <span class="tag orange">ToolParser</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Pipeline Flow</h2>
+  <p class="section-sub">Load history &rarr; add user message &rarr; format with PromptTemplate &rarr; LLM responds &rarr; save response back to history.</p>
+
+  <div class="flow-container">
+    <div class="flow-diagram">
+      <div class="flow-col">
+        <div class="flow-node setup">
+          <div class="node-type">Identity</div>
+          <div class="node-name">Setup</div>
+          <div class="node-detail">chatbot@localhost</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node msg" style="border-color:var(--accent-blue)">
+          <div class="node-type" style="color:var(--accent-blue)">Load + Add</div>
+          <div class="node-name">ChatHistory</div>
+          <div class="node-detail">session: "my-chat"</div>
+        </div>
+        <div class="flow-arrow-down">&darr;</div>
+        <div class="flow-node setup">
+          <div class="node-type">Prompt</div>
+          <div class="node-name">SystemPrompt</div>
+          <div class="node-detail">assistant persona</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node util">
+          <div class="node-type">Format</div>
+          <div class="node-name">PromptTemplate</div>
+          <div class="node-detail">{a} = history</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node llm">
+          <div class="node-type">Inference</div>
+          <div class="node-name">LLM</div>
+          <div class="node-detail">system + formatted</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node output">
+          <div class="node-type">Parse</div>
+          <div class="node-name">ToolParser</div>
+          <div class="node-detail">extract tools</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node output">
+          <div class="node-type">Display</div>
+          <div class="node-name">TextDisplay</div>
+          <div class="node-detail">show response</div>
+        </div>
+        <div class="flow-arrow-down">&darr;</div>
+        <div class="flow-node msg" style="border-color:var(--accent-blue)">
+          <div class="node-type" style="color:var(--accent-blue)">Save</div>
+          <div class="node-name">ChatHistory</div>
+          <div class="node-detail">append assistant msg</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-groups">
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-blue)"></span> Load History + Add User Message</span>
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-purple)"></span> Generate Response</span>
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-green)"></span> Display + Save to History</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 class="section-title">Key Features</h2>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-blue)">&#128190;</div>
+      <h4>Persistent Sessions</h4>
+      <p>ChatHistory stores the full conversation as a JSON file in the agent's data directory. Restart ComfyUI, re-queue &mdash; the conversation continues exactly where it left off.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-green)">&#128260;</div>
+      <h4>Circular Flow</h4>
+      <p>Two ChatHistory nodes create a loop: the first loads history and adds the user message, the second appends the LLM response. Each queue run is one turn.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-purple)">&#128295;</div>
+      <h4>Max Turns Trimming</h4>
+      <p>Configurable max_turns prevents the history from growing unbounded. Old messages are trimmed from the front, keeping the conversation within context limits.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p><a href="index.html">&larr; Back to all workflows</a> &middot; AgentAZAll ComfyUI Nodes</p>
+</footer>
+
+</body>
+</html>

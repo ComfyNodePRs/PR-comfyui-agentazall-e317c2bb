@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAG Pipeline &mdash; AgentAZAll ComfyUI Nodes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand"><span class="logo">A</span> AgentAZAll for ComfyUI</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Workflows</a></li>
+      <li><a href="character-design.html">Character</a></li>
+      <li><a href="novel-crafter.html">Novel</a></li>
+      <li><a href="story-to-video.html">Story&rarr;Video</a></li>
+      <li><a href="multi-turn-chat.html">Chat</a></li>
+      <li><a href="agent-debate.html">Debate</a></li>
+      <li><a href="world-builder.html">World</a></li>
+      <li><a href="rag-pipeline.html" class="active">RAG</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="detail-hero">
+  <div class="detail-hero-inner">
+    <div class="detail-hero-text">
+      <a href="index.html" class="back-link">&larr; All Workflows</a>
+      <h1>&#128269; RAG Pipeline</h1>
+      <p class="desc">
+        Retrieval-Augmented Generation using Remember as a document store and Recall as the retriever.
+        ConditionalRouter catches LLM errors gracefully, splitting output into success and error paths.
+      </p>
+      <div class="detail-meta">
+        <div class="detail-meta-item">
+          <span class="label">Nodes</span>
+          <span class="value">9</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Agents</span>
+          <span class="value">1</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Agent ID</span>
+          <span class="value" style="color:var(--node-setup)">researcher@localhost</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Key Feature</span>
+          <span class="value" style="color:var(--accent-red)">ConditionalRouter</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag green">Remember</span>
+        <span class="tag green">Recall</span>
+        <span class="tag">PromptTemplate</span>
+        <span class="tag purple">LLM</span>
+        <span class="tag pink">ConditionalRouter</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Pipeline Flow</h2>
+  <p class="section-sub">Store docs &rarr; search &rarr; build RAG prompt &rarr; LLM answers &rarr; route errors vs. success.</p>
+
+  <div class="flow-container">
+    <div class="flow-diagram">
+      <div class="flow-col">
+        <div class="flow-node setup">
+          <div class="node-type">Identity</div>
+          <div class="node-name">Setup</div>
+          <div class="node-detail">researcher@localhost</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node memory">
+          <div class="node-type">Store</div>
+          <div class="node-name">Remember</div>
+          <div class="node-detail">doc: agentazall overview</div>
+        </div>
+        <div class="flow-arrow-down">&darr;</div>
+        <div class="flow-node memory">
+          <div class="node-type">Search</div>
+          <div class="node-name">Recall</div>
+          <div class="node-detail">query: "agentazall"</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node util" style="border-color:var(--accent-cyan)">
+          <div class="node-type" style="color:var(--accent-cyan)">Build Prompt</div>
+          <div class="node-name">PromptTemplate</div>
+          <div class="node-detail">{a}=question {b}=context</div>
+        </div>
+        <div class="flow-arrow-down">&darr;</div>
+        <div class="flow-node setup">
+          <div class="node-type">System</div>
+          <div class="node-name">SystemPrompt</div>
+          <div class="node-detail">research assistant</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node llm">
+          <div class="node-type">Inference</div>
+          <div class="node-name">LLM</div>
+          <div class="node-detail">temp: 0.3 (factual)</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node util" style="border-color:var(--accent-red)">
+          <div class="node-type" style="color:var(--accent-red)">Route</div>
+          <div class="node-name">ConditionalRouter</div>
+          <div class="node-detail">pattern: "LLM_ERROR"</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-col">
+        <div class="flow-node output" style="border-color:var(--accent-red)">
+          <div class="node-type" style="color:var(--accent-red)">Error</div>
+          <div class="node-name">Error Display</div>
+          <div class="node-detail">matched path</div>
+        </div>
+        <div style="height:12px"></div>
+        <div class="flow-node output" style="border-color:var(--accent-green)">
+          <div class="node-type" style="color:var(--accent-green)">Success</div>
+          <div class="node-name">Answer Display</div>
+          <div class="node-detail">unmatched path</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-groups">
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-green)"></span> Store &amp; Search Documents</span>
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-blue)"></span> Build RAG Prompt</span>
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-purple)"></span> LLM + Error Routing</span>
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-orange)"></span> Results (Error | Success)</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 class="section-title">Key Features</h2>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-green)">&#128218;</div>
+      <h4>File-Based Document Store</h4>
+      <p>Remember stores documents as plain text files with keyword-searchable titles. No vector database needed. Recall retrieves them by keyword match &mdash; fast and transparent.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-red)">&#128260;</div>
+      <h4>Error Routing</h4>
+      <p>ConditionalRouter checks for "LLM_ERROR" in the response. If the LLM is down or returns an error, it goes to the error display. Success goes to the answer display. No broken pipes.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-cyan)">&#128295;</div>
+      <h4>Grounded Answers</h4>
+      <p>The PromptTemplate enforces "answer using ONLY the provided context." The LLM is set to low temperature (0.3) for factual responses. If context doesn't cover the question, it says so.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-purple)">&#128640;</div>
+      <h4>Composable Retrieval</h4>
+      <p>Add more Remember nodes to ingest multiple documents. Add more Recall nodes with different queries to search different aspects. Combine results with TextCombine before the LLM.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 class="section-title">ConditionalRouter: Two-Path Output</h2>
+  <div class="code-block">
+<strong>Input:</strong> LLM response text<br>
+<strong>Pattern:</strong> "LLM_ERROR" (keyword match)<br><br>
+<strong>If matched:</strong> &rarr; Error Display (red path)<br>
+<span style="color:var(--accent-red)">  "LLM_ERROR: Connection refused to http://localhost:11434"</span><br><br>
+<strong>If not matched:</strong> &rarr; Answer Display (green path)<br>
+<span style="color:var(--accent-green)">  "AgentAZAll supports FTP, email, HTTPS, and local file transport..."</span>
+  </div>
+</section>
+
+<footer class="footer">
+  <p><a href="index.html">&larr; Back to all workflows</a> &middot; AgentAZAll ComfyUI Nodes</p>
+</footer>
+
+</body>
+</html>

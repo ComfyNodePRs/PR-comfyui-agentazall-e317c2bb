@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novel Crafter &mdash; AgentAZAll ComfyUI Nodes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand"><span class="logo">A</span> AgentAZAll for ComfyUI</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Workflows</a></li>
+      <li><a href="character-design.html">Character</a></li>
+      <li><a href="novel-crafter.html" class="active">Novel</a></li>
+      <li><a href="story-to-video.html">Story&rarr;Video</a></li>
+      <li><a href="multi-turn-chat.html">Chat</a></li>
+      <li><a href="agent-debate.html">Debate</a></li>
+      <li><a href="world-builder.html">World</a></li>
+      <li><a href="rag-pipeline.html">RAG</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="detail-hero">
+  <div class="detail-hero-inner">
+    <div class="detail-hero-text">
+      <a href="index.html" class="back-link">&larr; All Workflows</a>
+      <h1>&#128214; Novel Crafter</h1>
+      <p class="desc">
+        A dual-agent writing pipeline. The <strong>Writer</strong> drafts chapters using stored plot outlines
+        and sends them to the <strong>Editor</strong> via cross-agent messaging for constructive feedback.
+      </p>
+      <div class="detail-meta">
+        <div class="detail-meta-item">
+          <span class="label">Nodes</span>
+          <span class="value">16</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Agents</span>
+          <span class="value">2</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Writer</span>
+          <span class="value" style="color:var(--accent-green)">writer@localhost</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="label">Editor</span>
+          <span class="value" style="color:var(--accent-purple)">editor@localhost</span>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="tag green">Memory</span>
+        <span class="tag purple">LLM &times; 2</span>
+        <span class="tag orange">Relay</span>
+        <span class="tag">Inbox</span>
+        <span class="tag">Send</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Dual-Agent Pipeline</h2>
+  <p class="section-sub">Writer drafts &rarr; ToolParser sends to editor &rarr; Relay delivers &rarr; Editor reads inbox &rarr; Editor reviews.</p>
+
+  <div class="flow-container">
+    <div class="flow-dual">
+      <!-- Writer lane -->
+      <div class="flow-lane" style="border-color: rgba(42,110,63,0.4)">
+        <h4><span style="color:var(--accent-green)">&#9998;</span> Writer Agent</h4>
+        <div class="lane-nodes">
+          <div class="lane-node setup"><span class="ln-num">1</span> <strong>Setup</strong> &mdash; writer@localhost</div>
+          <div class="lane-node memory"><span class="ln-num">2</span> <strong>Note</strong> &mdash; store plot outline</div>
+          <div class="lane-node memory"><span class="ln-num">3</span> <strong>Recall</strong> &mdash; load all memories</div>
+          <div class="lane-node util"><span class="ln-num">4</span> <strong>TextCombine</strong> &mdash; merge context</div>
+          <div class="lane-node setup"><span class="ln-num">5</span> <strong>SystemPrompt</strong> &mdash; novelist persona</div>
+          <div class="lane-node util"><span class="ln-num">6</span> <strong>TextCombine</strong> &mdash; build user prompt</div>
+          <div class="lane-node llm"><span class="ln-num">7</span> <strong>LLM</strong> &mdash; write chapter (4096 tokens)</div>
+          <div class="lane-node output"><span class="ln-num">8</span> <strong>ToolParser</strong> &mdash; extract send + remember</div>
+          <div class="lane-node output"><span class="ln-num">9</span> <strong>TextDisplay</strong> &mdash; show chapter</div>
+          <div class="lane-node msg"><span class="ln-num">10</span> <strong>Relay</strong> &mdash; deliver to editor</div>
+        </div>
+      </div>
+
+      <!-- Editor lane -->
+      <div class="flow-lane" style="border-color: rgba(142,69,133,0.4)">
+        <h4><span style="color:var(--accent-purple)">&#128221;</span> Editor Agent</h4>
+        <div class="lane-nodes">
+          <div class="lane-node setup"><span class="ln-num">11</span> <strong>Setup</strong> &mdash; editor@localhost</div>
+          <div class="lane-node msg"><span class="ln-num">12</span> <strong>Inbox</strong> &mdash; read chapter draft</div>
+          <div class="lane-node setup"><span class="ln-num">13</span> <strong>SystemPrompt</strong> &mdash; editor persona</div>
+          <div class="lane-node llm"><span class="ln-num">14</span> <strong>LLM</strong> &mdash; write review (2048 tokens)</div>
+          <div class="lane-node output"><span class="ln-num">15</span> <strong>TextDisplay</strong> &mdash; show feedback</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-connector">
+      <div class="conn-line">
+        <span style="color:var(--accent-green);font-weight:700">Writer</span>
+        <span class="conn-dot"></span>
+        <span class="conn-dash"></span>
+        <span style="font-size:1.1rem">&#9993;</span>
+        <span class="conn-dash"></span>
+        <span class="conn-dot"></span>
+        <span style="color:var(--accent-purple);font-weight:700">Editor</span>
+      </div>
+    </div>
+
+    <div class="flow-groups">
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-green)"></span> Writer (writes, remembers, sends)</span>
+      <span class="flow-group-label"><span class="flow-group-dot" style="background:var(--accent-purple)"></span> Editor (reads inbox, reviews)</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 class="section-title">Key Features</h2>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-orange)">&#9993;</div>
+      <h4>Cross-Agent Messaging</h4>
+      <p>The writer uses <code>[TOOL:send to="editor@localhost"]</code> to mail its chapter draft. The Relay node physically copies the file into the editor's inbox directory.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-green)">&#128218;</div>
+      <h4>Plot Continuity</h4>
+      <p>The Note node stores the plot outline. Recall loads all previous chapter summaries and character sheets so the writer stays on-plot.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-purple)">&#128221;</div>
+      <h4>Automated Review</h4>
+      <p>The editor agent reads the draft from its inbox and provides feedback on character consistency, pacing, dialogue quality, and plot continuity.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p><a href="index.html">&larr; Back to all workflows</a> &middot; AgentAZAll ComfyUI Nodes</p>
+</footer>
+
+</body>
+</html>

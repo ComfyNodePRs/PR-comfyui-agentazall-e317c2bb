@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentAZAll ComfyUI Nodes &mdash; Persistent Memory &amp; Multi-Agent Workflows</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <span class="logo">A</span> AgentAZAll for ComfyUI
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Workflows</a></li>
+      <li><a href="character-design.html">Character</a></li>
+      <li><a href="novel-crafter.html">Novel</a></li>
+      <li><a href="story-to-video.html">Story&rarr;Video</a></li>
+      <li><a href="multi-turn-chat.html">Chat</a></li>
+      <li><a href="agent-debate.html">Debate</a></li>
+      <li><a href="world-builder.html">World</a></li>
+      <li><a href="rag-pipeline.html">RAG</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Agent Memory &amp; Multi-Agent Workflows for ComfyUI</h1>
+    <p class="subtitle">
+      20 custom nodes that give ComfyUI agents persistent memory, cross-agent messaging,
+      multi-turn chat, and LLM tool use &mdash; all running locally.
+    </p>
+    <div class="badge-row">
+      <span class="badge green">&#9679; 20 Nodes</span>
+      <span class="badge blue">&#9679; 7 Demo Workflows</span>
+      <span class="badge purple">&#9679; 76 Tests Passing</span>
+      <span class="badge orange">&#9679; 100% Offline</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Node categories ── -->
+<section class="section">
+  <h2 class="section-title">Node Categories</h2>
+  <p class="section-sub">Every node your agents need &mdash; identity, memory, messaging, LLM, and utilities.</p>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--node-setup)">&#9881;</div>
+      <h4>Identity &amp; Config</h4>
+      <p><strong>Setup</strong> &amp; <strong>SystemPrompt</strong> &mdash; give each agent a unique address and personality. Config flows through the graph like a passport.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--node-memory)">&#128279;</div>
+      <h4>Persistent Memory</h4>
+      <p><strong>Remember</strong>, <strong>Recall</strong>, <strong>Note</strong> &mdash; store and search facts that survive across sessions and queue runs.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--node-msg)">&#9993;</div>
+      <h4>Multi-Agent Messaging</h4>
+      <p><strong>Send</strong>, <strong>Inbox</strong>, <strong>Relay</strong>, <strong>ChatHistory</strong> &mdash; agents exchange messages through a file-based mailbox. No server required.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--node-llm)">&#129302;</div>
+      <h4>LLM &amp; Tool Use</h4>
+      <p><strong>LLM</strong>, <strong>ToolParser</strong> &mdash; call any OpenAI-compatible endpoint and parse inline tool calls from the response.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--node-util)">&#128295;</div>
+      <h4>Text Utilities</h4>
+      <p><strong>TextCombine</strong>, <strong>TextDisplay</strong>, <strong>PromptTemplate</strong>, <strong>ConditionalRouter</strong>, <strong>BatchSplitter</strong> &mdash; plumbing for any pipeline.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon" style="color:var(--accent-orange)">&#128640;</div>
+      <h4>Zero Dependencies</h4>
+      <p>Pure Python, no pip installs. Works with any local LLM: Ollama, LM&nbsp;Studio, llama.cpp, vLLM &mdash; anything with an OpenAI-compatible API.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Workflow gallery ── -->
+<section class="section" id="workflows">
+  <h2 class="section-title">Example Workflows</h2>
+  <p class="section-sub">Click any card to see the full breakdown &mdash; flow diagram, node table, and features.</p>
+
+  <div class="wf-grid">
+
+    <!-- 1 Character Design -->
+    <div class="wf-card">
+      <div class="wf-card-header">
+        <div class="wf-card-icon" style="background:rgba(142,69,133,0.15)">&#127912;</div>
+        <h3>Character Design Studio</h3>
+      </div>
+      <div class="wf-card-body">
+        <div class="tag-row">
+          <span class="tag green">Memory</span>
+          <span class="tag purple">LLM</span>
+          <span class="tag">Tool Use</span>
+        </div>
+        <p>Consistent character creation for Stable Diffusion. The art director remembers previous characters and maintains visual coherence across prompts.</p>
+        <a href="character-design.html" class="btn">View Workflow &rarr;</a>
+      </div>
+    </div>
+
+    <!-- 2 Novel Crafter -->
+    <div class="wf-card">
+      <div class="wf-card-header">
+        <div class="wf-card-icon" style="background:rgba(42,110,63,0.15)">&#128214;</div>
+        <h3>Novel Crafter</h3>
+      </div>
+      <div class="wf-card-body">
+        <div class="tag-row">
+          <span class="tag green">Memory</span>
+          <span class="tag purple">LLM &times; 2</span>
+          <span class="tag orange">Relay</span>
+        </div>
+        <p>Dual-agent writing pipeline: a writer drafts chapters and sends them to an editor for feedback. Cross-agent messaging via Relay.</p>
+        <a href="novel-crafter.html" class="btn">View Workflow &rarr;</a>
+      </div>
+    </div>
+
+    <!-- 3 Story to Video -->
+    <div class="wf-card">
+      <div class="wf-card-header">
+        <div class="wf-card-icon" style="background:rgba(184,134,11,0.15)">&#127916;</div>
+        <h3>Story &rarr; Video Pipeline</h3>
+      </div>
+      <div class="wf-card-body">
+        <div class="tag-row">
+          <span class="tag green">Memory</span>
+          <span class="tag purple">LLM</span>
+          <span class="tag orange">BatchSplitter</span>
+        </div>
+        <p>Break a story into visual scenes for animation. The director generates scripts + SD prompts, then BatchSplitter separates each scene.</p>
+        <a href="story-to-video.html" class="btn">View Workflow &rarr;</a>
+      </div>
+    </div>
+
+    <!-- 4 Multi-Turn Chat -->
+    <div class="wf-card">
+      <div class="wf-card-header">
+        <div class="wf-card-icon" style="background:rgba(63,120,158,0.15)">&#128172;</div>
+        <h3>Multi-Turn Chat</h3>
+      </div>
+      <div class="wf-card-body">
+        <div class="tag-row">
+          <span class="tag">ChatHistory</span>
+          <span class="tag purple">LLM</span>
+          <span class="tag green">PromptTemplate</span>
+        </div>
+        <p>Persistent conversation that survives ComfyUI queue resets. History is saved to disk and reloaded next run &mdash; true multi-turn chat.</p>
+        <a href="multi-turn-chat.html" class="btn">View Workflow &rarr;</a>
+      </div>
+    </div>
+
+    <!-- 5 Agent Debate -->
+    <div class="wf-card">
+      <div class="wf-card-header">
+        <div class="wf-card-icon" style="background:rgba(248,81,73,0.15)">&#9878;</div>
+        <h3>Agent Debate</h3>
+      </div>
+      <div class="wf-card-body">
+        <div class="tag-row">
+          <span class="tag orange">Relay</span>
+          <span class="tag">Inbox</span>
+          <span class="tag purple">LLM &times; 2</span>
+        </div>
+        <p>Two LLM agents debate a topic. Agent A makes an argument and sends it to Agent B, who reads the inbox and writes a rebuttal.</p>
+        <a href="agent-debate.html" class="btn">View Workflow &rarr;</a>
+      </div>
+    </div>
+
+    <!-- 6 World Builder -->
+    <div class="wf-card">
+      <div class="wf-card-header">
+        <div class="wf-card-icon" style="background:rgba(57,210,192,0.15)">&#127758;</div>
+        <h3>World Builder</h3>
+      </div>
+      <div class="wf-card-body">
+        <div class="tag-row">
+          <span class="tag green">Memory</span>
+          <span class="tag purple">LLM</span>
+          <span class="tag">PromptTemplate</span>
+        </div>
+        <p>Incremental world creation for games and fiction. Each run adds a location, character, or item &mdash; all cross-referenced in memory.</p>
+        <a href="world-builder.html" class="btn">View Workflow &rarr;</a>
+      </div>
+    </div>
+
+    <!-- 7 RAG Pipeline -->
+    <div class="wf-card">
+      <div class="wf-card-header">
+        <div class="wf-card-icon" style="background:rgba(188,140,255,0.15)">&#128269;</div>
+        <h3>RAG Pipeline</h3>
+      </div>
+      <div class="wf-card-body">
+        <div class="tag-row">
+          <span class="tag green">Memory</span>
+          <span class="tag">ConditionalRouter</span>
+          <span class="tag purple">LLM</span>
+        </div>
+        <p>Store documents with Remember, retrieve with Recall, answer with LLM, and route errors gracefully with ConditionalRouter.</p>
+        <a href="rag-pipeline.html" class="btn">View Workflow &rarr;</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Install ── -->
+<section class="section" style="border-top: 1px solid var(--border)">
+  <h2 class="section-title">Quick Install</h2>
+  <p class="section-sub">Drop into your ComfyUI custom_nodes folder &mdash; zero pip installs required.</p>
+  <div class="code-block">
+cd ComfyUI/custom_nodes<br>
+git clone https://github.com/gregorkoch/comfyui-agentazall.git<br>
+<span style="color:var(--text-muted)"># restart ComfyUI &mdash; 20 nodes appear under AgentAZAll/</span>
+  </div>
+  <div style="margin-top: 1.5rem">
+    <div class="badge-row" style="justify-content: flex-start">
+      <span class="badge green">&#10003; ComfyUI 0.3.x</span>
+      <span class="badge blue">&#10003; Python 3.10+</span>
+      <span class="badge purple">&#10003; Any OpenAI-compatible LLM</span>
+      <span class="badge orange">&#10003; Windows / Linux / macOS</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <p>AgentAZAll ComfyUI Nodes &mdash; <a href="https://pypi.org/project/agentazall/">PyPI</a> &middot; <a href="https://github.com/gregorkoch/comfyui-agentazall">GitHub</a> &middot; <a href="https://huggingface.co/spaces/GKoch/agentazall-demo">HuggingFace Demo</a></p>
+</footer>
+
+</body>
+</html>
