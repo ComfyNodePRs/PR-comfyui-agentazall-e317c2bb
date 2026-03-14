@@ -1,0 +1,108 @@
+{
+  "last_node_id": 12,
+  "last_link_id": 15,
+  "nodes": [
+    {
+      "id": 1, "type": "AgentAZAll_Setup", "pos": [50, 150], "size": [280, 130],
+      "flags": {}, "order": 0, "mode": 0, "properties": {},
+      "widgets_values": ["director@localhost", "", ""],
+      "inputs": [],
+      "outputs": [{"name": "config", "type": "AZALL_CONFIG", "links": [1,2,3,4], "slot_index": 0}]
+    },
+    {
+      "id": 2, "type": "AgentAZAll_Recall", "pos": [400, 300], "size": [300, 100],
+      "flags": {}, "order": 1, "mode": 0, "properties": {},
+      "widgets_values": ["character"],
+      "inputs": [{"name": "config", "type": "AZALL_CONFIG", "link": 1}],
+      "outputs": [{"name": "results", "type": "STRING", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 3, "type": "AgentAZAll_SystemPrompt", "pos": [400, 50], "size": [380, 220],
+      "flags": {}, "order": 2, "mode": 0, "properties": {},
+      "widgets_values": ["You are a film director breaking stories into visual scenes. For each scene: 1) Write a script excerpt (dialogue + action), 2) Generate a Stable Diffusion image prompt. Use [TOOL:remember title=\"scene-N\"]script[/TOOL] and [TOOL:remember title=\"character-NAME\"]visual description[/TOOL] to build a consistent visual bible.", true, false, true, 30],
+      "inputs": [{"name": "config", "type": "AZALL_CONFIG", "link": 2}],
+      "outputs": [{"name": "system_prompt", "type": "STRING", "links": [6], "slot_index": 0}]
+    },
+    {
+      "id": 4, "type": "AgentAZAll_TextCombine", "pos": [800, 250], "size": [420, 200],
+      "flags": {}, "order": 3, "mode": 0, "properties": {},
+      "widgets_values": ["A young inventor named Mira discovers her clockwork bird can open portals to other worlds. Break this into 3 visual scenes for an animated short film. Each scene needs a script excerpt and an image generation prompt.", "", "\n\n--- Known Characters ---\n"],
+      "inputs": [{"name": "text_b", "type": "STRING", "link": 5}],
+      "outputs": [{"name": "combined", "type": "STRING", "links": [7], "slot_index": 0}]
+    },
+    {
+      "id": 5, "type": "AgentAZAll_LLM", "pos": [1300, 100], "size": [340, 220],
+      "flags": {}, "order": 4, "mode": 0, "properties": {},
+      "widgets_values": ["http://localhost:11434/v1/chat/completions", "default", 4096, 0.7, 180],
+      "inputs": [{"name": "system_prompt", "type": "STRING", "link": 6}, {"name": "user_prompt", "type": "STRING", "link": 7}],
+      "outputs": [{"name": "response", "type": "STRING", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 6, "type": "AgentAZAll_ToolParser", "pos": [1720, 100], "size": [300, 120],
+      "flags": {}, "order": 5, "mode": 0, "properties": {},
+      "widgets_values": [],
+      "inputs": [{"name": "config", "type": "AZALL_CONFIG", "link": 3}, {"name": "llm_output", "type": "STRING", "link": 8}],
+      "outputs": [{"name": "tool_results", "type": "STRING", "links": [15], "slot_index": 0}, {"name": "clean_text", "type": "STRING", "links": [9], "slot_index": 1}]
+    },
+    {
+      "id": 7, "type": "AgentAZAll_BatchSplitter", "pos": [2100, 50], "size": [320, 130],
+      "flags": {}, "order": 6, "mode": 0, "properties": {},
+      "widgets_values": ["## Scene"],
+      "inputs": [{"name": "text", "type": "STRING", "link": 9}],
+      "outputs": [
+        {"name": "first_section", "type": "STRING", "links": [10], "slot_index": 0},
+        {"name": "all_sections", "type": "STRING", "links": [11], "slot_index": 1},
+        {"name": "count", "type": "INT", "links": [], "slot_index": 2}
+      ]
+    },
+    {
+      "id": 8, "type": "AgentAZAll_Recall", "pos": [2100, 350], "size": [300, 100],
+      "flags": {}, "order": 7, "mode": 0, "properties": {},
+      "widgets_values": ["scene"],
+      "inputs": [{"name": "config", "type": "AZALL_CONFIG", "link": 4}],
+      "outputs": [{"name": "results", "type": "STRING", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 9, "type": "AgentAZAll_TextDisplay", "pos": [2500, 50], "size": [400, 200],
+      "flags": {}, "order": 8, "mode": 0, "properties": {},
+      "widgets_values": [],
+      "inputs": [{"name": "text", "type": "STRING", "link": 10}],
+      "outputs": []
+    },
+    {
+      "id": 10, "type": "AgentAZAll_TextDisplay", "pos": [2500, 280], "size": [400, 250],
+      "flags": {}, "order": 9, "mode": 0, "properties": {},
+      "widgets_values": [],
+      "inputs": [{"name": "text", "type": "STRING", "link": 11}],
+      "outputs": []
+    },
+    {
+      "id": 11, "type": "AgentAZAll_TextDisplay", "pos": [2500, 560], "size": [400, 200],
+      "flags": {}, "order": 10, "mode": 0, "properties": {},
+      "widgets_values": [],
+      "inputs": [{"name": "text", "type": "STRING", "link": 12}],
+      "outputs": []
+    },
+    {
+      "id": 12, "type": "AgentAZAll_TextDisplay", "pos": [2100, 220], "size": [350, 100],
+      "flags": {}, "order": 11, "mode": 0, "properties": {},
+      "widgets_values": [],
+      "inputs": [{"name": "text", "type": "STRING", "link": 15}],
+      "outputs": []
+    }
+  ],
+  "links": [
+    [1,1,0,2,0,"AZALL_CONFIG"],[2,1,0,3,0,"AZALL_CONFIG"],[3,1,0,6,0,"AZALL_CONFIG"],[4,1,0,8,0,"AZALL_CONFIG"],
+    [5,2,0,4,1,"STRING"],[6,3,0,5,0,"STRING"],[7,4,0,5,1,"STRING"],
+    [8,5,0,6,1,"STRING"],[9,6,1,7,0,"STRING"],[10,7,0,9,0,"STRING"],
+    [11,7,1,10,0,"STRING"],[12,8,0,11,0,"STRING"],[15,6,0,12,0,"STRING"]
+  ],
+  "groups": [
+    {"title": "1. Story Input & Context", "bounding": [30, 30, 1230, 440], "color": "#2a6e3f"},
+    {"title": "2. Scene Generation", "bounding": [1280, 30, 780, 310], "color": "#8e4585"},
+    {"title": "3. Scene Breakdown & Memory", "bounding": [2080, 30, 850, 760], "color": "#b8860b"}
+  ],
+  "config": {},
+  "extra": {"ds": {"scale": 0.55, "offset": [0, 0]}},
+  "version": 0.4
+}

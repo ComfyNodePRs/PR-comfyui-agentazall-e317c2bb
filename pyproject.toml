@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comfyui-agentazall"
+description = "Persistent memory and multi-agent communication for ComfyUI — powered by AgentAZAll"
+version = "1.0.0"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.10"
+authors = [{name = "Gregor Koch", email = "contact@agentazall.ai"}]
+dependencies = ["agentazall>=1.0.13"]
+
+[project.urls]
+Repository = "https://github.com/cronos3k/comfyui-agentazall"
+Homepage = "https://agentazall.ai"
+Issues = "https://github.com/cronos3k/comfyui-agentazall/issues"
+
+[tool.comfy]
+PublisherId = "cronos3k"
+DisplayName = "AgentAZAll — Persistent Memory & Multi-Agent Messaging"
